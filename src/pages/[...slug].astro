@@ -1,0 +1,28 @@
+---
+import AppRouter from "@/components/Router";
+import "@/styles/global.css";
+
+// Basic SEO metadata
+const title = 'Home';
+const description = 'A modern web application built with Astro and React';
+const url = Astro.url.href;
+---
+
+<html lang="en" class="w-full h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={url} />
+  </head>
+  <body class="w-full h-full">
+    <div id="root" class="w-full h-full">
+      <AppRouter client:only="react" />
+    </div>
+  </body>
+</html>
